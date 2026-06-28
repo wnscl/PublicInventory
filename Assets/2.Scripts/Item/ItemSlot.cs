@@ -10,7 +10,6 @@ public class ItemSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     private void Awake()
     {
-        //SetUi();
     }
 
     public void SetItem(Item newItem)
@@ -20,7 +19,7 @@ public class ItemSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         SetUi();
     }
 
-    public void SetUi()
+    private void SetUi()
     {
         if (myItem == null)
         {
@@ -30,6 +29,7 @@ public class ItemSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
         Sprite newSprite = SpritesContainer.Instance.GetSprite(myItem.Name);
         itemImage.sprite = newSprite;
+        //itemImage.SetNativeSize();
     }
 
     public void OnPointerEnter(PointerEventData eventData)

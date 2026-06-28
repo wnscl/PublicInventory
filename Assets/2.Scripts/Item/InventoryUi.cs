@@ -13,7 +13,7 @@ public class InventoryUi : MonoBehaviour
 
     public int InventorySize => inventorySize;
 
-    private void Awake()
+    private void Start()
     {
         ItemArmor newItemArmor_0 = ItemStaticData.GetItemArmor("0");
         ItemArmor newItemArmor_1 = ItemStaticData.GetItemArmor("1");
@@ -21,18 +21,24 @@ public class InventoryUi : MonoBehaviour
         ItemArmor newItemArmor_3 = ItemStaticData.GetItemArmor("3");
         
         slots = new ItemSlot[inventorySize];
-
-        //itemSlotPrefab.AddComponent<Item>();
-        ItemArmor itemArmor = itemSlotPrefab.GetComponent<ItemArmor>();
         
-        
-        //slots[0].SetItem(itemArmor);
+        // 인벤토리 슬롯 전체 비어있음
         for (int i = 0; i < inventorySize; i++)
         {
             GameObject newSlot = Instantiate(itemSlotPrefab, inventorySlot.transform);
             newSlot.gameObject.name = $"itemslot_{i}";
             slots[i] = newSlot.GetComponent<ItemSlot>();
         }
+        
+        newItemArmor_0 = ItemStaticData.GetItemArmor("창");
+        newItemArmor_1 = ItemStaticData.GetItemArmor("활");
+        newItemArmor_2 = ItemStaticData.GetItemArmor("머리1");
+        newItemArmor_3 = ItemStaticData.GetItemArmor("머리2");
+        
+        slots[0].SetItem(newItemArmor_0);
+        slots[1].SetItem(newItemArmor_1);
+        slots[2].SetItem(newItemArmor_2);
+        slots[3].SetItem(newItemArmor_3);
     }
 
 }

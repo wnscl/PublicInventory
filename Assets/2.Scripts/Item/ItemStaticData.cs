@@ -17,24 +17,33 @@ public static class ItemStaticData
     
     public static void Initialize()
     {
-        armorDict = new Dictionary<string, ItemArmor>();
-     
-        ItemType itemType = (ItemType)Random.Range(0, 4);   // Equipment_CanTrade_Usable
-        armorDict["0"].Init(0, "창", itemType, ItemTier.Normal,
+        ItemType itemType_0 = (ItemType)Random.Range(0, 4);   // Equipment_CanTrade_Usable
+        int itemTypeInt_0 = (int)itemType_0;
+        ItemArmor armor_0 = new ItemArmor(); 
+        armor_0.Init(0, "창", itemType_0, ItemTier.Normal,
             0, 1, "item122");
-        armorDict.Add(itemType.ToString(), armor);
+        armorDict.Add("창", armor_0);
         
-        itemType = (ItemType)Random.Range(0, 4);
-        armorDict["1"].Init(1, "활", itemType, ItemTier.Rare,
+        ItemType itemType_1 = (ItemType)Random.Range(0, 4);   // Equipment_CanTrade_Usable
+        int itemTypeInt_1 = (int)itemType_1;
+        ItemArmor armor_1 = new ItemArmor(); 
+        armor_1.Init(1, "활", itemType_1, ItemTier.Normal,
             0, 1, "item147");
+        armorDict.Add("활", armor_1);
         
-        itemType = (ItemType)Random.Range(0, 4);
-        armorDict["2"].Init(2, "머리1", itemType, ItemTier.Normal,
+        ItemType itemType_2 = (ItemType)Random.Range(0, 4);   // Equipment_CanTrade_Usable
+        int itemTypeInt_2 = (int)itemType_2;
+        ItemArmor armor_2 = new ItemArmor(); 
+        armor_2.Init(2, "머리1", itemType_2, ItemTier.Normal,
             0, 1, "item203");
+        armorDict.Add("머리1", armor_2);
         
-        itemType = (ItemType)Random.Range(0, 4);
-        armorDict["3"].Init(3, "머리2", itemType, ItemTier.Rare,
+        ItemType itemType_3 = (ItemType)Random.Range(0, 4);   // Equipment_CanTrade_Usable
+        int itemTypeInt_3 = (int)itemType_3;
+        ItemArmor armor_3 = new ItemArmor(); 
+        armor_3.Init(3, "머리2", itemType_3, ItemTier.Normal,
             0, 1, "item206");
+        armorDict.Add("머리2", armor_3);
     }
 
     public static ItemArmor GetItemArmor(string _name)
