@@ -9,18 +9,29 @@ public class InventoryUi : MonoBehaviour
 
     [Header("Slot")]
     [SerializeField] private int inventorySize;
-    [SerializeField] private Itemslot[] slots;
+    [SerializeField] private ItemSlot[] slots;
 
     public int InventorySize => inventorySize;
 
     private void Awake()
     {
-        slots = new Itemslot[inventorySize];
+        ItemArmor newItemArmor_0 = ItemStaticData.GetItemArmor("0");
+        ItemArmor newItemArmor_1 = ItemStaticData.GetItemArmor("1");
+        ItemArmor newItemArmor_2 = ItemStaticData.GetItemArmor("2");
+        ItemArmor newItemArmor_3 = ItemStaticData.GetItemArmor("3");
+        
+        slots = new ItemSlot[inventorySize];
+
+        //itemSlotPrefab.AddComponent<Item>();
+        ItemArmor itemArmor = itemSlotPrefab.GetComponent<ItemArmor>();
+        
+        
+        //slots[0].SetItem(itemArmor);
         for (int i = 0; i < inventorySize; i++)
         {
             GameObject newSlot = Instantiate(itemSlotPrefab, inventorySlot.transform);
             newSlot.gameObject.name = $"itemslot_{i}";
-            slots[i] = newSlot.GetComponent<Itemslot>();
+            slots[i] = newSlot.GetComponent<ItemSlot>();
         }
     }
 

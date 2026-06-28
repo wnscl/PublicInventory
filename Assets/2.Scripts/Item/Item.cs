@@ -4,10 +4,9 @@ using UnityEngine;
 
 public enum ItemTier
 {
-    Normal = 0,
+    Normal = 1,
     Rare,
-    Epic,
-    Length
+    Epic
 }
 [Flags]
 public enum ItemType
@@ -22,29 +21,31 @@ public enum ItemType
 [Serializable]
 public class Item
 {
-    private int uid;
-    private string name;
-    private ItemType itemType = ItemType.None;
-    private ItemTier itemTier;
-    private int stackCount;
-    private int maxStackCount = 999;
-    private Sprite itemImage;
+    protected int uid;
+    protected string name;
+    protected ItemType itemType = ItemType.None;
+    protected ItemTier itemTier;
+    protected int stackCount;
+    protected int maxStackCount = 999;
+    //protected Sprite itemImage;
+    protected string itemImageName;
 
     public int Uid => uid;
     public string Name => name;
     public ItemTier ItemTier => itemTier;
     public int StackCount => stackCount;
     public int MaxStackCount => maxStackCount;
-    public Sprite ItemImage => itemImage;
+    public string ItemImage => itemImageName;
 
-    public void Init(
+    public virtual void Init(
         int uid, 
         string name, 
         ItemType itemType,
         ItemTier tier, 
         int stackCount, 
         int maxStackCount, 
-        Sprite img)
+        //Sprite img)
+        string imageName)
     {
         this.uid = uid;
         this.name = name;
@@ -52,9 +53,9 @@ public class Item
         this.itemTier = tier;
         this.stackCount = stackCount;
         this.maxStackCount = maxStackCount;
-        this.itemImage = img;
+        this.itemImageName = imageName;
     }
-
+    
     public void StackItem(int amount)
     {
         stackCount = Math.Clamp(stackCount + amount, 0, maxStackCount);

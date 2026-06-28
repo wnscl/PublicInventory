@@ -3,19 +3,24 @@ using System.Collections.Generic;
 
 public class ItemManager : Singleton<ItemManager>
 {
-    protected override void Awake()
-    {
-        base.Awake();
-        itemPool = new ItemPool();
-        itemPool.Init();
-        playerInventory = new Item[inventoryUi.InventorySize];
-    }
-
     [Header("Ref")]
     private ItemPool itemPool;
     [SerializeField] private InventoryUi inventoryUi;
     private Item[] playerInventory;
 
+    protected override void Awake()
+    {
+        base.Awake();
+        
+        ItemStaticData.LoadAllSprites();
+        ItemStaticData.Initialize();
+        
+        itemPool = new ItemPool();
+        itemPool.Init();
+        
+        playerInventory = new Item[inventoryUi.InventorySize];
+    }
+    
     public void DropItem()
     {
 
